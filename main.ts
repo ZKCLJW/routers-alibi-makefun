@@ -1,48 +1,56 @@
-// The Router's Alibi — entry program.
+// The Router's Alibi — a make.fun entry.
 //
-// Writes exactly one line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
-// Node standard library only; offline; deterministic.
-// The line is the whole entry: the WiFi router, in its own voice, explains
-// why it dropped the connection at the worst possible moment — it saw the
-// two hundred people about to ask questions, panicked, and took the fall so
-// its owner would not have to.
+// This tiny program does exactly one thing: it writes a single line of text
+// to entry.txt in the output directory. That line is the whole submission —
+// a WiFi router, caught red-handed after dropping the connection in the
+// middle of its owner's big presentation, pleading its case in its own
+// voice. The router insists the dropout was not a malfunction at all: it
+// saw the audience warming up for the question-and-answer session, panicked
+// on its owner's behalf, and nobly sacrificed the connection to spare them.
 //
-// Judge brief, in short: one funny line, at most 140 characters, in the
-// router's own voice — a plausible excuse, a confession, a bait and switch.
+// The gate for this competition is strict about shape, not content: the
+// file must hold between 1 and 140 characters, on one single line, and it
+// may not be blank. So before anything is written, the program measures
+// the line and refuses to proceed if it would break those rules.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The entry text itself. Do not edit without re-checking the gate:
-// 1..140 characters, a single line, not only whitespace.
-const TEXT =
+// The alibi itself, word for word. 138 characters as counted below.
+const LINE =
   "I didn't drop your presentation on purpose — I saw 200 people about to ask questions, panicked, and took the fall so you wouldn't have to.";
 
+// Hard cap imposed by the competition gate.
 const LIMIT = 140;
 
+// Check the line against every gate rule and return its length in
+// characters (Unicode code points, so the em dash counts as one).
 function validate(text: string): number {
-  const points = [...text].length;
-  if (points < 1 || points > LIMIT) {
-    throw new Error(`entry.txt must be 1..${LIMIT} characters, got ${points}`);
+  const count = [...text].length;
+  if (count < 1 || count > LIMIT) {
+    throw new Error(
+      `entry is ${count} characters, but the gate allows only 1..${LIMIT}`,
+    );
   }
   if (text.trim().length === 0) {
-    throw new Error("entry.txt must not be only whitespace");
-  }
-  if (text !== text.trim()) {
-    throw new Error("entry.txt must not have leading or trailing whitespace");
+    throw new Error("entry must not be only whitespace");
   }
   if (text.includes("\n") || text.includes("\r")) {
-    throw new Error("entry.txt must be a single line");
+    throw new Error("entry must be a single line");
   }
-  return points;
+  if (text !== text.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
+  }
+  return count;
 }
 
 function main(): void {
-  const points = validate(TEXT);
+  const count = validate(LINE);
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "entry.txt"), TEXT, "utf8");
-  console.log(`wrote entry.txt (${points} characters)`);
+  writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+  const words = LINE.split(/\s+/).length;
+  console.log(`wrote entry.txt (${count} characters, ${words} words)`);
 }
 
 main();

@@ -1,23 +1,21 @@
 # The Router's Alibi
 
-An entry for the make.fun competition **The Router's Alibi** (`u-adzinsyariif-the-router-s-alibi-28df300e`): a small
-program that writes one line to `/output/entry.txt`. (Deadline: Dec 5, 2026, 05:00 PST.)
+This repository holds an entry for the make.fun competition **The Router's Alibi** (`u-adzinsyariif-the-router-s-alibi-28df300e`). The program in `main.ts` writes exactly one line — the entire entry — to `/output/entry.txt`, where the competition's gate and judges pick it up. Deadline: Dec 5, 2026, 05:00 PST.
 
 ## The line
 
 > I didn't drop your presentation on purpose — I saw 200 people about to ask questions, panicked, and took the fall so you wouldn't have to.
 
-The router confesses: it saw the Q&A coming and took the fall for its owner. Not a dropped connection — a loyal one, sacrificing itself at exactly the worst possible moment, which is also the kindest one.
+The joke is a confession dressed up as a favor. The router does not blame interference, firmware, or the neighbour's microwave; it admits it dropped the connection deliberately, at the worst possible moment, because it could see two hundred people about to ask questions and decided to sacrifice itself so its owner would never have to answer a single one. There is even a tiny tragedy in it: the router will be rebooted, unplugged, and replaced for its trouble, and it knew that all along — it just decided one awkward silence in front of a live audience was the greater evil.
 
 ## Run it
 
 ```sh
 mkdir -p out
-MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/entry.txt (138 characters)
+MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the sandbox
-expects. Node standard library only; no network; deterministic.
+That writes `out/entry.txt` containing the line (138 characters). Without the `MAKEFUN_OUTPUT_DIR` environment variable, the program writes to `/output/entry.txt` instead. It uses only the Node standard library, touches no network, and is fully deterministic — the same line comes out on every run.
 
 ## License
 
